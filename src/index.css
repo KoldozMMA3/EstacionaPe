@@ -1,0 +1,247 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap');
+
+/* =========================
+   EstacionaPe - Tema global
+   ========================= */
+:root{
+  --brand-500: #0A7BFF;
+  --brand-400: #46A7FF;
+  --brand-300: #8FD2FF;
+  --white: #FFFFFF;
+  --silver-100: #F6F7F9;
+  --silver-200: #E6E9EE;
+  --smoke-300: #BFC7CE;
+  --smoke-500: #88939E;
+  --ink-900: #0B1220;
+  --ok: #22C55E;
+  --bad: #EF4444;
+  --warn: #F59E0B;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.03);
+}
+
+/* Estilos específicos para el título de la app en el header */
+.brand-title {
+  font-family: "Poppins", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;              /* tamaño grande en desktop */
+  line-height: 1;
+  color: var(--white);            /* color blanco por defecto */
+  letter-spacing: -0.5px;
+  margin: 0;
+  padding: 0;
+}
+
+/* responsive: menor tamaño en móviles */
+@media (max-width: 768px) {
+  .brand-title { font-size: 1.05rem; }
+}
+
+
+
+/* Base */
+html, body, #root { height:100%; }
+body {
+  background: linear-gradient(180deg, #061726 0%, #071227 60%);
+  color: var(--white);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+/* Botones principales */
+.btn {
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:.6rem 1rem; border-radius:12px; font-weight:600;
+  background: linear-gradient(180deg, var(--brand-500), var(--brand-400));
+  color:var(--white); box-shadow: 0 8px 24px rgba(10,123,255,0.18); border: none;
+}
+.btn-outline {
+  background: transparent; border: 1px solid rgba(255,255,255,0.06); color: var(--white);
+}
+.btn-ghost { background: transparent; color: var(--white); }
+
+/* Tarjetas (glass + silver) */
+.card {
+  border-radius:18px; padding:1.25rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  position: relative;
+}
+
+/* Chips (estados) */
+.chip { display:inline-flex; align-items:center; padding:.25rem .6rem; border-radius:999px; font-weight:700; font-size:.78rem; color:var(--white);}
+.chip.ok{ background: linear-gradient(90deg, rgba(34,197,94,0.12), rgba(34,197,94,0.06)); color:var(--ok); }
+.chip.bad{ background: linear-gradient(90deg, rgba(239,68,68,0.12), rgba(239,68,68,0.06)); color:var(--bad); }
+.chip.warn{ background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(245,158,11,0.06)); color:var(--warn); }
+
+/* Inputs */
+.input{ width:100%; border-radius:10px; padding:.6rem .8rem; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color:var(--white) }
+
+/* Markers (estilos base para L.divIcon) */
+.marker{ width:22px; height:22px; border-radius:999px; border:2px solid var(--white); box-shadow:0 6px 16px rgba(2,6,23,0.45); display:block; }
+.marker.ok{ background: var(--ok); }
+.marker.bad{ background: var(--bad); }
+.marker.warn{ background: var(--warn); }
+
+/* Utilities */
+.maxw{ max-width:1200px; margin:0 auto; }
+
+/* === IMAGES: reglas globales y utilidades === */
+img { max-width: 100%; height: auto; display: inline-block; }
+
+/* logo */
+.logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.logo--large { width: 96px; height: 96px; }
+.logo--small { width: 40px; height: 40px; }
+
+/* banner / hero */
+.banner {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 18px 40px rgba(2,6,23,0.45);
+}
+
+/* hero illustration (derecha en Home) */
+.hero-illustration {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  object-fit: contain;
+  display:block;
+  margin: 0 auto;
+}
+
+/* mapa mockups / screenshots */
+.mockup {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.35);
+}
+
+/* avatars */
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  object-fit: cover;
+  display:inline-block;
+}
+.avatar--sm { width: 32px; height: 32px; }
+.avatar--md { width: 48px; height: 48px; }
+.avatar--lg { width: 64px; height: 64px; }
+
+/* lista/tabla: limitar miniaturas */
+.thumb {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* fit control: cover vs contain helpers */
+.img-cover { object-fit: cover; }
+.img-contain { object-fit: contain; }
+
+/* Marker CSS fallback (cuando usas L.divIcon CSS) */
+.leaflet-marker-custom { width: 36px; height: 36px; display:block; }
+
+/* avatar border helper */
+.avatar-border {
+  border: 2px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+}
+
+/* small responsive tweaks */
+@media (max-width: 768px) {
+  .hero-illustration { max-width: 360px; }
+  .logo--large { width:72px; height:72px; }
+  .avatar--md { width:40px; height:40px; }
+}
+
+/* Estilos para contacto rápido en Home / Footer */
+.contact-quick { text-align: right; }
+.contact-quick a { color: rgba(255,255,255,0.95); text-decoration: underline; }
+.contact-quick a:hover { text-decoration: none; color: var(--brand-300); }
+
+/* Si el layout queda muy apretado en móvil, ajustamos */
+@media (max-width: 768px) {
+  .contact-quick { text-align: left; margin-top: .75rem; }
+}
+
+
+/* ---------- Contacto flotante (botón + tarjeta) ---------- */
+.contact-fab-wrapper {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+/* Botón circular */
+.contact-fab-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--brand-500), var(--brand-400));
+  box-shadow: 0 10px 28px rgba(10,123,255,0.22);
+  transition: transform .18s ease, box-shadow .18s ease;
+  padding: 6px;
+}
+.contact-fab-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(10,123,255,0.22); }
+
+/* Tarjeta desplegable */
+.contact-card {
+  position: absolute;
+  right: 0;
+  bottom: 78px;
+  width: 280px;
+  border-radius: 12px;
+  padding: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 18px 48px rgba(2,6,23,0.6);
+  color: var(--white);
+  backdrop-filter: blur(6px);
+}
+
+/* Header y filas */
+.contact-card .cc-header { font-weight:700; font-size:0.98rem; margin-bottom:8px; color:var(--white); }
+.contact-card .cc-row { display:flex; align-items:center; gap:8px; padding:6px 0; border-top: 1px solid rgba(255,255,255,0.02); }
+.contact-card .cc-row:first-of-type { border-top: none; }
+.contact-card .cc-icon { color: var(--brand-300); flex:0 0 18px; opacity:.95; }
+.contact-card .cc-link { color: rgba(255,255,255,0.95); text-decoration: underline; font-weight:600; font-size:0.95rem; }
+.contact-card .cc-link:hover { color: var(--brand-300); text-decoration: none; }
+
+/* acciones */
+.contact-card .cc-actions { display:flex; gap:8px; margin-top:10px; justify-content:flex-end; }
+.contact-card .cc-btn { padding:.45rem .8rem; border-radius:10px; font-weight:700; font-size:.85rem; }
+
+/* ajustar en pantallas pequeñas */
+@media (max-width:520px){
+  .contact-card { width: 92vw; right: 4vw; bottom: 84px; }
+  .contact-fab-wrapper { right: 12px; bottom: 12px; }
+  .contact-fab-btn { width: 52px; height: 52px; }
+}
